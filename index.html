@@ -54,7 +54,11 @@ h1{font:700 clamp(1.9rem,3.6vw,3.3rem)/1 var(--display)}
 .gift .tag{transition:opacity .3s}
 .gift.open .lid{transform:translate(-14px,-62px) rotate(-11deg)}
 .gift.open .note{transform:none}
-.can-pick .gift:not(.open):hover .lid{transform:translateY(-9px)}
+.picking .gift:not(.open):is(:hover,:focus-visible) svg{animation:shake .9s ease-in-out infinite;transform-origin:50% 96%}
+.picking .gift:not(.open):is(:hover,:focus-visible) .lid{animation:rattle .9s ease-in-out infinite}
+.can-pick .gift:not(.open){cursor:pointer}
+@keyframes shake{0%,72%,100%{transform:none}8%{transform:rotate(-3.5deg)}20%{transform:rotate(3.5deg)}32%{transform:rotate(-3deg)}44%{transform:rotate(2.5deg)}56%{transform:rotate(-1.5deg)}65%{transform:rotate(.8deg)}}
+@keyframes rattle{0%,72%,100%{transform:none}14%{transform:translateY(-9px) rotate(-2deg)}28%{transform:translateY(-1px)}42%{transform:translateY(-7px) rotate(2deg)}58%{transform:none}}
 .gift.dim svg{filter:brightness(.62) saturate(.55)}
 .gift.dim .name{color:var(--soft);font-weight:400}
 .burst{transform-box:fill-box;transform-origin:center;animation:burst 2.4s ease-out 5 both}
@@ -374,7 +378,7 @@ function renderScene() {
     $("gifts").querySelectorAll(".gift").forEach(b => b.onclick = () => send("open", { box: +b.dataset.box }));
   }
   const pick = isHost && V.phase === "pick" && V.next >= 0;
-  $("scene").className = "scene" + (V.phase === "pick" ? (V.order.length ? " some" : "") : " small") + (pick ? " can-pick" : "") + (V.phase === "share" && !isHost ? " voting" : "");
+  $("scene").className = "scene" + (V.phase === "pick" ? (V.order.length ? " some" : "") : " small") + (V.phase === "pick" && V.next >= 0 ? " picking" : "") + (pick ? " can-pick" : "") + (V.phase === "share" && !isHost ? " voting" : "");
   $("gifts").querySelectorAll(".gift").forEach((b, i) => {
     const o = V.boxes[i]; b.classList.toggle("open", !!o); b.disabled = !pick || !!o;
     b.classList.toggle("dim", V.phase === "share" && (!o || o.team !== V.current));

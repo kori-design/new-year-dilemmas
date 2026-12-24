@@ -41,11 +41,11 @@ h1{font:700 clamp(1.9rem,3.6vw,3.3rem)/1 var(--display)}
 .gap{flex:0 0 clamp(0px,21vw,20rem)}
 .gift{flex:0 1 calc(var(--w)*var(--u,1.05px));min-width:0;background:none;border:0;padding:0;color:var(--ink);text-align:center;border-radius:8px}
 .scene.small{--u:.74px}
-.scene.some{--h:50vh;--u:.95px}
-.scene.small .title p{display:none}
-.scene.small h1{font-size:clamp(1.6rem,2.4vw,2.2rem)}
+.scene.some{--h:50vh;--u:.84px}
+.scene:is(.small,.some) .title p{display:none}
+.scene:is(.small,.some) h1{font-size:clamp(1.6rem,2.4vw,2.2rem)}
 .gift svg{display:block;width:100%;height:auto;overflow:visible}
-.gift .name{display:block;font-weight:600;line-height:1.2;height:2.4rem;padding-top:.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gift .name{display:block;font-weight:600;line-height:1.2;height:2.4rem;padding-top:.5rem;overflow-wrap:anywhere}
 .gift:disabled{cursor:default}
 .gift .lid{transition:transform .8s cubic-bezier(.3,1.5,.5,1);transform-origin:20px 90px}
 .gift .note{transition:transform .6s .25s ease-out;transform:translateY(64px)}
@@ -99,8 +99,8 @@ button.side.mine .l,button.side.mine .act{color:#fff}
 .list b{font-weight:700} .list .a b{color:var(--a)} .list .b b{color:var(--b)}
 .list .lost{color:var(--soft)} .list .won{font-weight:700}
 .list .more{grid-column:2/-1;color:var(--soft)}
-.steps{display:flex;flex-wrap:wrap;gap:.2rem .3rem;margin-bottom:1.1rem;padding-bottom:.8rem;border-bottom:2px solid var(--line);align-items:center}
-.steps button{background:none;border:0;padding:.35rem .8rem;border-radius:99px;font-weight:600;color:var(--soft)}
+.steps{display:flex;flex-wrap:wrap;gap:.2rem .1rem;margin-bottom:1.1rem;padding-bottom:.8rem;border-bottom:2px solid var(--line);align-items:center}
+.steps button{background:none;border:0;padding:.35rem .65rem;font-size:1rem;border-radius:99px;font-weight:600;color:var(--soft)}
 .steps button:hover:not(:disabled,[aria-current]){background:#E3EDF4}
 .steps button[aria-current]{background:var(--ink);color:#fff}
 .steps button:disabled{opacity:.45;cursor:not-allowed}
@@ -113,7 +113,7 @@ dialog::backdrop{background:rgba(20,40,61,.6)}
 dialog label{font-weight:600;display:block}
 dialog textarea,dialog input{width:100%;border:2px solid var(--line);border-radius:8px;padding:.45rem .6rem;background:#fff;font-weight:400}
 .dil{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .8rem;padding:.9rem 0;border-bottom:2px solid var(--line)}
-.dil h3{grid-column:1/-1;margin:0;font-size:1rem} .dil .w{grid-column:1/-1}
+.dil h3{grid-column:1/-1;margin:0;font-size:1rem}
 .toast{position:fixed;z-index:9;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.65rem 1.3rem;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 
@@ -122,7 +122,7 @@ dialog textarea,dialog input{width:100%;border:2px solid var(--line);border-radi
   .scene.voting{--h:12.5rem}
   .title{max-width:none;right:var(--pad);top:1rem;text-align:center} .title p{display:none}
   .tree{height:calc(100% - 6.4rem)} .scene.voting .tree{height:calc(100% - 3.6rem)}
-  .gap{display:none} .gift .name{font-size:.85rem}
+  .gap{display:none} .gift .name{font-size:.8rem;line-height:1.1;padding-top:.35rem}
   .scene.voting .gift.dim{display:none}
   .scene.voting{--u:.46px} .scene.voting .gift{margin-left:9.5rem} .scene.voting .title{display:none}
   .top .do{justify-content:flex-start}
@@ -155,14 +155,14 @@ dialog textarea,dialog input{width:100%;border:2px solid var(--line);border-radi
 const API_URL = "https://script.google.com/macros/s/AKfycbzfw_Rw1ZZVi32uAS4ioh1YsYDS745qSZTZy3YJcB48Jl5tGfQAc7pGvx8_9wSzQLRn7Q/exec";
 
 /* ---------- game rules (used here in practice mode only) ---------- */
-var DEFAULT_TEAMS = ["Team 1", "Team 2", "Team 3", "Team 4"];
+var DEFAULT_TEAMS = ["Santa's Helpers", "Naughty List", "Sleigh Squad", "Rogue Reindeer"];
 var DEFAULT_BANK = [
-  { a: "At midnight, set off as many firecrackers as possible", b: "For a full day: no lights, no noise, no going out, the airport closes", q: "Is it better to scare evil away like China, or hide from it like Bali?" },
-  { a: "Throw old things out of the window at midnight", b: "Don't sweep or take out the trash on New Year's Day", q: "Make room for the new like Italy, or keep the luck indoors like China?" },
-  { a: "The first guest after midnight should be a tall, dark-haired man bringing coal, salt or whisky", b: "The first person through the door should be a child, stepping in with the right foot", q: "Who brings the luck in: a dark-haired guest like in Scotland, or a child like in Greece?" },
-  { a: "Smash old plates on your friends' doors", b: "Smash a pomegranate on your doorstep", q: "Break plates like Denmark, or a pomegranate like Greece?" },
-  { a: "Red underwear at midnight", b: "Yellow underwear at midnight", q: "Red for love like Italy, or yellow for money like Colombia?" },
-  { a: "A huge party with friends and fireworks", b: "Families spend New Year's night in the cemetery with candles and music, next to late relatives", q: "Start the year with friends, or with the people you miss like in Talca, Chile?" }
+  { a: "At midnight, set off as many firecrackers as possible", b: "For a full day: no lights, no noise, no going out, the airport closes" },
+  { a: "Throw old things out of the window at midnight", b: "Don't sweep or take out the trash on New Year's Day" },
+  { a: "The first guest after midnight should be a tall, dark-haired man bringing coal, salt or whisky", b: "The first person through the door should be a child, stepping in with the right foot" },
+  { a: "Smash old plates on your friends' doors", b: "Smash a pomegranate on your doorstep" },
+  { a: "Red underwear at midnight", b: "Yellow underwear at midnight" },
+  { a: "A huge party with friends and fireworks", b: "Families spend New Year's night in the cemetery with candles and music, next to late relatives" }
 ];
 var MAX_TEAMS = 6;
 
@@ -227,7 +227,7 @@ function act(g, fn, x, now) {
     return freshGame(g.teams, g.bank, g.rev + 1);
   } else if (fn === "save") {
     var teams = (x.teams || []).map(function (s) { return clip(s, 40); }).filter(String);
-    var bank = (x.bank || []).map(function (q) { return { a: clip(q.a, 220), b: clip(q.b, 220), q: clip(q.q, 220) }; }).filter(function (q) { return q.a && q.b; });
+    var bank = (x.bank || []).map(function (q) { return { a: clip(q.a, 220), b: clip(q.b, 220) }; }).filter(function (q) { return q.a && q.b; });
     if (teams.length < 1 || teams.length > MAX_TEAMS) fail("Use 1 to " + MAX_TEAMS + " teams");
     if (bank.length < teams.length) fail("You need a dilemma for every team");
     return freshGame(teams, bank.slice(0, MAX_TEAMS), g.rev + 1);
@@ -422,7 +422,7 @@ function stagePick() {
   const h = done ? "Every box is open" : `${esc(V.teams[V.next])}, pick a box`;
   const lead = done ? "Next stop: the breakout rooms." : isHost ? "The team leader calls a number. Click that box to open it." : "The team leader calls a number and the host opens it.";
   let s = head(h, lead, (V.order.length ? btn("Undo last box", "undo") + btn("Copy for Meet chat", "copychat", done ? "" : "") : "") + (done ? btn("Go to breakout rooms", "rooms", "go") : ""));
-  if (last !== undefined) { const d = dil(last); s += `<p class="say">${esc(V.teams[last])}, your dilemma: ${esc(d.q)}</p>` + pair(d); if (V.order.length > 1) s += dilemmaList(); }
+  if (last !== undefined) { const d = dil(last); s += `<p class="say">${esc(V.teams[last])}, here is your dilemma</p>` + pair(d); if (V.order.length > 1) s += dilemmaList(); }
   return s;
 }
 function stageRooms() {
@@ -441,7 +441,7 @@ function stageShare() {
   }
   if (y.closed) return head(verdict(t), "", btn("Reopen voting", "openv") + (y.n ? btn("Clear votes", "clear") : "") + forward) + pair(d, "result", t) + chose;
   const run = V.timerEnd > 0;
-  return head(`${name}, tell us your choice`, esc(d.q), (run ? `<span class="clock sm" data-clock></span>` + btn("Stop timer", "stop") : btn("Start 2 minutes", "two")) + btn("Open voting", "openv", "go") + forward)
+  return head(`${name}, tell us your choice`, "Which tradition would you do, and what would it mean to you?", (run ? `<span class="clock sm" data-clock></span>` + btn("Stop timer", "stop") : btn("Start 2 minutes", "two")) + btn("Open voting", "openv", "go") + forward)
     + (run && !isHost ? `<p class="clock sm" data-clock></p>` : "") + pair(d) + (isHost ? chose : `<p class="lead">Voting opens here right after they finish.</p>`);
 }
 function stageResults() {
@@ -495,7 +495,7 @@ function copy(text, msg) {
 /* ---------- setup ---------- */
 function openSetup() {
   const d = $("setup"), bank = V.bank || [];
-  let rows = ""; for (let i = 0; i < MAX_TEAMS; i++) { const q = bank[i] || { a:"", b:"", q:"" }; rows += `<div class="dil"><h3>Box ${i+1}${i >= V.teams.length ? " (in reserve)" : ""}</h3><label>Tradition A<textarea rows="2" data-k="a">${esc(q.a)}</textarea></label><label>Tradition B<textarea rows="2" data-k="b">${esc(q.b)}</textarea></label><label class="w">Question to the team<input data-k="q" value="${esc(q.q)}"></label></div>`; }
+  let rows = ""; for (let i = 0; i < MAX_TEAMS; i++) { const q = bank[i] || { a:"", b:"" }; rows += `<div class="dil"><h3>Box ${i+1}${i >= V.teams.length ? " (in reserve)" : ""}</h3><label>Tradition A<textarea rows="2" data-k="a">${esc(q.a)}</textarea></label><label>Tradition B<textarea rows="2" data-k="b">${esc(q.b)}</textarea></label></div>`; }
   d.innerHTML = `<h2>Setup</h2><p class="lead">Close screen sharing first: this shows what's inside every box.</p>
     <label style="margin-top:1rem">Teams, one per line (up to ${MAX_TEAMS}). Each team gets one box.<textarea id="teamNames" rows="${MAX_TEAMS}">${esc(V.teams.join("\n"))}</textarea></label>${rows}
     <div class="do" style="margin-top:1rem"><button class="btn go" id="saveSetup">Save and start over</button><button class="btn" id="cancelSetup">Cancel</button></div>`;

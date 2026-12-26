@@ -38,6 +38,9 @@ h1{font:700 clamp(1.9rem,3.6vw,3.3rem)/1 var(--display)}
 .bulb{transition:opacity .4s}
 .bulb.off{opacity:.13}
 .gifts{position:absolute;z-index:2;left:0;right:0;bottom:.5rem;display:flex;justify-content:center;align-items:flex-end;gap:clamp(.2rem,1.4vw,1.4rem);padding:0 var(--pad)}
+.half{flex:1 1 0;min-width:0;display:flex;align-items:flex-end;gap:inherit}
+.half.l{justify-content:flex-end}
+.many .gift{flex-basis:calc(var(--w)*min(var(--u,1.05px)*.76,.052vw))}
 .gap{flex:0 0 clamp(0px,21vw,20rem)}
 .gift{flex:0 1 calc(var(--w)*var(--u,1.05px));min-width:0;background:none;border:0;padding:0;color:var(--ink);text-align:center;border-radius:8px}
 .scene.small{--u:.74px}
@@ -122,7 +125,7 @@ dialog textarea,dialog input{width:100%;border:2px solid var(--line);border-radi
   .scene.voting{--h:12.5rem}
   .title{max-width:none;right:var(--pad);top:1rem;text-align:center} .title p{display:none}
   .tree{height:calc(100% - 6.4rem)} .scene.voting .tree{height:calc(100% - 3.6rem)}
-  .gap{display:none} .gift .name{font-size:.8rem;line-height:1.1;padding-top:.35rem}
+  .half{display:contents} .gap{display:none} .many .gift{flex-basis:calc(var(--w)*var(--u,1.05px))} .gift .name{font-size:.8rem;line-height:1.1;padding-top:.35rem}
   .scene.voting .gift.dim{display:none}
   .scene.voting{--u:.46px} .scene.voting .gift{margin-left:9.5rem} .scene.voting .title{display:none}
   .top .do{justify-content:flex-start}
@@ -155,11 +158,11 @@ dialog textarea,dialog input{width:100%;border:2px solid var(--line);border-radi
 const API_URL = "https://script.google.com/macros/s/AKfycbzfw_Rw1ZZVi32uAS4ioh1YsYDS745qSZTZy3YJcB48Jl5tGfQAc7pGvx8_9wSzQLRn7Q/exec";
 
 /* ---------- game rules (used here in practice mode only) ---------- */
-var DEFAULT_TEAMS = ["Santa's Helpers", "Naughty List", "Sleigh Squad", "Rogue Reindeer"];
+var DEFAULT_TEAMS = ["Santa's Helpers", "Naughty List", "Sleigh Squad", "Rogue Reindeer", "Midnight Elves"];
 var DEFAULT_BANK = [
   { a: "At midnight, set off as many firecrackers as possible", b: "For a full day: no lights, no noise, no going out, the airport closes" },
   { a: "Throw old things out of the window at midnight", b: "Don't sweep or take out the trash on New Year's Day" },
-  { a: "The first guest after midnight should be a tall, dark-haired man bringing coal, salt or whisky", b: "The first person through the door should be a child, stepping in with the right foot" },
+  { a: "Run around the block with an empty suitcase at midnight", b: "Stay in and stay awake all night, or your eyebrows will turn white" },
   { a: "Smash old plates on your friends' doors", b: "Smash a pomegranate on your doorstep" },
   { a: "Red underwear at midnight", b: "Yellow underwear at midnight" },
   { a: "A huge party with friends and fireworks", b: "Families spend New Year's night in the cemetery with candles and music, next to late relatives" }
@@ -373,8 +376,9 @@ function renderScene() {
   if (key !== sceneKey) {
     sceneKey = key;
     const g = V.boxes.map((_, i) => `<button class="gift" style="--w:${VW(i)}" data-box="${i}">${giftSvg(i)}<span class="name"></span></button>`);
-    g.splice(Math.ceil(n/2), 0, '<span class="gap"></span>');
-    $("gifts").innerHTML = g.join("");
+    const half = Math.ceil(n/2);
+    $("gifts").innerHTML = `<span class="half l">${g.slice(0, half).join("")}</span><span class="gap"></span><span class="half">${g.slice(half).join("")}</span>`;
+    $("gifts").classList.toggle("many", n > 4);
     $("gifts").querySelectorAll(".gift").forEach(b => b.onclick = () => send("open", { box: +b.dataset.box }));
   }
   const pick = isHost && V.phase === "pick" && V.next >= 0;
